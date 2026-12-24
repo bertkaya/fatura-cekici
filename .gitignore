@@ -1,0 +1,7 @@
+# Yolcu verisi depoya girmesin
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pdf
+*.zip

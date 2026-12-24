@@ -1,0 +1,19 @@
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2530;--mute:#55616e;--line:#d5dbe1;--red:#c8102e;--ok:#17693a;--bad:#a3260f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14181d;--card:#1d2329;--ink:#e8ecf0;--mute:#a3aeb9;--line:#363f49;--red:#d92a46;--ok:#6ccb92;--bad:#ff9a85;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:32px 20px}
+h1{font-size:26px;margin:0}header p{margin:2px 0 20px;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:18px}
+#drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px;border:2px dashed var(--line);border-radius:8px;text-align:center;cursor:pointer}
+#drop.over,#drop:focus-within{border-color:var(--red)}#drop span,.hint,#progress{color:var(--mute)}#file{margin-top:10px;max-width:100%}
+#error{color:var(--bad);margin:10px 0 0}#error:empty{display:none}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:16px 0 10px}#sheets label{margin-right:18px}
+button{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:7px;background:transparent;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px}progress{width:100%;accent-color:var(--red)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child{font-variant-numeric:tabular-nums}
+td.status{white-space:normal;min-width:170px}td small{display:block;color:var(--mute)}
+td input{font:inherit;width:140px;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:transparent;color:inherit}
+.ok{color:var(--ok)}.bad{color:var(--bad)}tr.now{outline:2px solid var(--red);outline-offset:-2px}

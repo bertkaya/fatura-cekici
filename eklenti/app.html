@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Fatura Çekici</title>
+<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="app.css"></head>
+<body><main>
+  <header><h1>Fatura Çekici</h1><p>Excel’deki THY biletlerinin mali e-biletlerini sırayla indirir.</p></header>
+
+  <section id="load">
+    <label id="drop"><strong>Excel dosyasını seçin ya da buraya bırakın</strong>
+      <span>“Ticket” ve “Passenger Name” sütunları olan .xlsx</span>
+      <input type="file" id="file" accept=".xlsx,.xlsm"></label>
+    <p id="error" role="alert"></p>
+    <div id="options" hidden>
+      <fieldset><legend>Sayfalar</legend><div id="sheets"></div></fieldset>
+      <label><input type="checkbox" id="visible"> Yalnızca filtrede görünen satırlar</label>
+      <p id="summary"></p>
+      <button id="add" class="primary">Listeyi oluştur</button>
+    </div>
+  </section>
+
+  <section id="work" hidden>
+    <div class="bar"><button id="start" class="primary">Başla</button><button id="pause">Duraklat</button>
+      <button id="retry">İnmeyenleri yeniden sıraya al</button><button id="report">Sonuç listesi (CSV)</button>
+      <button id="clear">Listeyi sil</button></div>
+    <p id="progress" role="status"></p><progress id="meter"></progress>
+    <p class="hint">Başla’ya basınca THY sayfası açılır ve bilgiler dolar. Her bilette <b>Giriş</b> düğmesine siz basarsınız; PDF kendiliğinden İndirilenler › THY Faturalar klasörüne iner.</p>
+    <div class="scroll"><table><thead><tr><th>Bilet</th><th>Yolcu</th><th>Soyadı</th><th>Sayfa</th><th>Durum</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main><script src="xlsx.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Fatura Çekici",
+  "version": "1.0.0",
+  "description": "Excel'deki biletlerin THY mali e-biletlerini sırayla indirmeye yardım eder.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "downloads"],
+  "host_permissions": ["https://ebilet-fatura.turkishairlines.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Fatura Çekici'yi aç" },
+  "content_scripts": [
+    { "matches": ["https://ebilet-fatura.turkishairlines.com/*"], "js": ["page-hook.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://ebilet-fatura.turkishairlines.com/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
