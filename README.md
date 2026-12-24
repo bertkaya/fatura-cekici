@@ -14,6 +14,8 @@ Türk Hava Yolları ile bağlantısı yoktur; resmi bir THY ürünü değildir.
 
 ## Kullanım
 
+Ekran görüntülü ayrıntılı kılavuz, eklentinin içinde **Nasıl kullanılır?** bağlantısındadır.
+
 1. Eklenti simgesine basın, Excel'i (.xlsx) seçin. `Ticket` ve `Passenger Name` başlıkları aranır.
 2. Sayfaları seçin, **Listeyi oluştur**'a, sonra **Başla**'ya basın.
 3. THY sayfasında soyadı ve bilet numarası dolar. **Giriş** düğmesine siz basın.

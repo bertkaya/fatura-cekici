@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Fatura Çekici kullanım kılavuzu</title>
+<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="kilavuz.css"></head>
+<body><main>
+<h1>Fatura Çekici kullanım kılavuzu</h1>
+<p class="lead">Excel’deki THY biletlerinin mali e-biletlerini (PDF) sırayla indirir. Siz her bilette yalnızca <b>Giriş</b> düğmesine basarsınız.</p>
+
+<h2>1. Kurulum (bir kez)</h2>
+<ol>
+<li><b>github.com/bertkaya/fatura-cekici</b> adresini açın, <b>Code › Download ZIP</b> ile indirin.</li>
+<li>Zip’e sağ tıklayıp <b>Tümünü ayıkla</b> deyin. Klasörü silmeyeceğiniz bir yere koyun; silinirse eklenti çalışmaz.</li>
+<li>Chrome’da adres çubuğuna <code>chrome://extensions</code>, Edge’de <code>edge://extensions</code> yazın.</li>
+<li><b>Geliştirici modu</b>nu açın.</li>
+<li><b>Paketlenmemiş öğe yükle</b>’ye basıp çıkardığınız klasörün içindeki <b>eklenti</b> klasörünü seçin.</li>
+<li>Araç çubuğundaki yapboz simgesinden <b>Fatura Çekici</b>’yi sabitleyin.</li>
+</ol>
+<p class="note">Eklenti Chrome mağazasından gelmediği için Chrome kaynağını doğrulayamadığını söyleyebilir. Şirket bilgisayarında geliştirici modu kapalıysa BT ekibinden izin isteyin.</p>
+
+<h2>2. Excel’i yükleyin</h2>
+<ol>
+<li>Eklenti simgesine basın ve <b>.xlsx</b> dosyanızı seçin. Dosyada <b>Ticket</b> ve <b>Passenger Name</b> başlıkları olmalı.</li>
+<li>İstediğiniz sayfaları işaretleyin. Excel’de filtre uygulayıp kaydettiyseniz <b>Yalnızca filtrede görünen satırlar</b>’ı seçebilirsiniz.</li>
+<li><b>Listeyi oluştur</b>’a basın.</li>
+</ol>
+<img src="kilavuz/excel.png" alt="Excel seçilmiş, 2025 ve 2026 sayfaları işaretli yükleme ekranı">
+
+<h2>3. Soyadlarını kontrol edin</h2>
+<p>Araç, adın son kelimesini soyadı sayar. İki kelimelik soyadlarını <b>Soyadı</b> kutusunda düzeltin, sonra <b>Başla</b>’ya basın.</p>
+<img src="kilavuz/liste.png" alt="Bekleyen biletlerin ve düzeltilebilir soyadı kutularının olduğu liste">
+
+<h2>4. Her bilette Giriş’e basın</h2>
+<ol>
+<li>THY sayfası açılır; soyadı ve bilet numarası kendiliğinden dolar.</li>
+<li><b>Giriş</b> düğmesine basın.</li>
+<li>PDF iner, birkaç saniye sonra sıradaki bilet dolar. Yeniden <b>Giriş</b>’e basın.</li>
+</ol>
+<figure><div class="mock" role="img" aria-label="Dolu THY formu ve sağ altta Fatura Çekici paneli">
+<div class="form"><span>ORNEK</span><span>2350000000001</span><em>Giriş →</em></div>
+<div class="panel"><b>Fatura Çekici · 1 / 4</b><small>2350000000001 · AYSE ORNEK</small><strong>Bilgiler dolduruldu. Giriş düğmesine siz basın.</strong><i>Atla</i><i>Duraklat</i></div>
+</div><figcaption>Temsili çizim. Sağ alttaki panelden bileti atlayabilir ya da işi duraklatabilirsiniz.</figcaption></figure>
+<p>Duraklattığınız listeye sonra <b>Başla</b> ile kaldığınız yerden devam edersiniz.</p>
+
+<h2>5. Sonuca bakın</h2>
+<p>PDF’ler <b>İndirilenler › THY Faturalar</b> klasöründedir. Dosya adı örneği: <code>2350000000001_AYSE ORNEK_satis.pdf</code></p>
+<img src="kilavuz/sonuc.png" alt="İndirilen, acente bileti ve bulunamadı durumlarını gösteren sonuç listesi">
+<table><thead><tr><th>Durum</th><th>Ne yapmalı?</th></tr></thead><tbody>
+<tr><td>indirildi</td><td>Bir şey yapmanız gerekmez.</td></tr>
+<tr><td>acente bileti</td><td>THY bu faturayı vermez. Bileti kesen acenteden isteyin.</td></tr>
+<tr><td>bulunamadı</td><td>Soyadını ve numarayı kontrol edin. Bilet yeniyse 72 saat bekleyip <b>Tekrar</b>’a basın.</td></tr>
+<tr><td>eksik</td><td>Belgelerin bir kısmı inmedi. <b>Tekrar</b>’a basın.</td></tr>
+<tr><td>hata</td><td>PDF alınamadı. <b>Tekrar</b>’a basın, sürerse THY sitesinden elle indirin.</td></tr>
+<tr><td>atlandı</td><td>Siz atladınız. İsterseniz <b>Tekrar</b>’a basın.</td></tr>
+</tbody></table>
+<p><b>Tekrar</b> bileti yeniden sıraya alır; ardından <b>Başla</b>’ya basın. <b>Sonuç listesi (CSV)</b> bu tabloyu Excel’de açılacak biçimde verir.</p>
+
+<h2>Sorun çıkarsa</h2>
+<dl>
+<dt>Her PDF’te “nereye kaydedilsin” penceresi çıkıyor</dt><dd>Tarayıcı ayarlarında İndirilenler bölümünden kaydetme yerini sorma seçeneğini kapatın.</dd>
+<dt>THY sayfası hata veriyor</dt><dd>Biraz bekleyip yeniden Giriş’e basın. Sürerse duraklatıp daha sonra devam edin.</dd>
+<dt>Form dolmuyor</dt><dd>THY sayfasını elle açmayın; eklentide Duraklat’a, sonra Başla’ya basın.</dd>
+<dt>“Başlıklar bulunamadı” yazıyor</dt><dd>Excel’de sütun başlıklarını “Ticket” ve “Passenger Name” yapıp yeniden yükleyin.</dd>
+<dt>Yeni sürüm nasıl kurulur?</dt><dd>Zip’i yeniden indirip aynı klasörün üzerine çıkarın, eklentiler sayfasında yenile simgesine basın.</dd>
+</dl>
+<p class="note">Liste yalnızca sizin tarayıcınızda durur ve bilgiler THY sitesinden başka yere gönderilmez. İş bitince <b>Listeyi sil</b>’e basın. Bu araç resmi bir THY ürünü değildir. Görsellerdeki yolcular uydurmadır.</p>
+</main></body></html>
